@@ -51,11 +51,15 @@ add(heading, BorderLayout.NORTH);
         // Main panel.
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
 
-        // Vehicle input form.
-        JPanel formPanel = new JPanel(new GridLayout(7, 2, 8, 8));
-        formPanel.setBorder(
-            BorderFactory.createTitledBorder("Vehicle Details")
-        );
+       // FORM DESIGN: Creates a clean vehicle details section.
+JPanel formPanel = new JPanel(new GridLayout(7, 2, 12, 12));
+
+formPanel.setBackground(new Color(245, 247, 250));
+
+formPanel.setBorder(BorderFactory.createCompoundBorder(
+    BorderFactory.createTitledBorder("Vehicle Details"),
+    BorderFactory.createEmptyBorder(15, 15, 15, 15)
+));
 
         idField = new JTextField();
         brandField = new JTextField();
@@ -67,6 +71,19 @@ add(heading, BorderLayout.NORTH);
         availabilityBox = new JComboBox<>(
             new String[]{"Available", "Rented", "Maintenance"}
         );
+        // INPUT DESIGN: Improves text field appearance.
+JTextField[] fields = {
+    idField, brandField, modelField,
+    registrationField, typeField, rateField
+};
+
+for (JTextField field : fields) {
+    field.setFont(new Font("Arial", Font.PLAIN, 14));
+    field.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createLineBorder(new Color(200, 210, 225)),
+        BorderFactory.createEmptyBorder(5, 8, 5, 8)
+    ));
+}
 
         formPanel.add(new JLabel("Vehicle ID:"));
         formPanel.add(idField);
@@ -90,6 +107,7 @@ add(heading, BorderLayout.NORTH);
         formPanel.add(availabilityBox);
 
         mainPanel.add(formPanel, BorderLayout.NORTH);
+        formPanel.setPreferredSize(new Dimension(0, 260));
 
         // Vehicle records table.
         String[] columns = {
@@ -106,6 +124,27 @@ add(heading, BorderLayout.NORTH);
         };
 
         vehicleTable = new JTable(tableModel);
+        // TABLE DESIGN: Improves the appearance of vehicle records.
+vehicleTable.setRowHeight(28);
+vehicleTable.setFont(new Font("Arial", Font.PLAIN, 13));
+
+vehicleTable.getTableHeader().setFont(
+    new Font("Arial", Font.BOLD, 13)
+);
+
+vehicleTable.getTableHeader().setBackground(
+    new Color(25, 45, 75)
+);
+
+vehicleTable.getTableHeader().setForeground(Color.WHITE);
+
+vehicleTable.setSelectionBackground(
+    new Color(210, 225, 245)
+);
+
+vehicleTable.setSelectionForeground(Color.BLACK);
+
+vehicleTable.setGridColor(new Color(230, 230, 230));
 
         JScrollPane scrollPane = new JScrollPane(vehicleTable);
         scrollPane.setBorder(
@@ -125,8 +164,34 @@ add(heading, BorderLayout.NORTH);
         JButton searchButton = new JButton("Search");
         JButton viewButton = new JButton("View All");
         JButton clearButton = new JButton("Clear");
+        // BUTTON DESIGN: Applies a consistent professional style.
+JButton[] buttons = {
+    addButton, updateButton, deleteButton,
+    searchButton, viewButton, clearButton
+};
+
+for (JButton button : buttons) {
+
+    button.setFont(new Font("Arial", Font.BOLD, 12));
+    button.setBackground(new Color(25, 45, 75));
+    button.setForeground(Color.WHITE);
+
+    button.setFocusPainted(false);
+    button.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+}
 
         searchField = new JTextField(10);
+        // SEARCH DESIGN: Improves the search field appearance.
+searchField.setFont(new Font("Arial", Font.PLAIN, 13));
+
+searchField.setBorder(BorderFactory.createCompoundBorder(
+    BorderFactory.createLineBorder(new Color(200, 210, 225)),
+    BorderFactory.createEmptyBorder(7, 8, 7, 8)
+));
+
+searchField.setPreferredSize(new Dimension(130, 38));
 
         buttonPanel.add(addButton);
         buttonPanel.add(updateButton);
