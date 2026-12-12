@@ -33,15 +33,21 @@ public class VehicleManagement extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        // Heading.
-        JLabel heading = new JLabel(
-            "VEHICLE MANAGEMENT", SwingConstants.CENTER
-        );
-        heading.setFont(new Font("Arial", Font.BOLD, 24));
-        heading.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
+        // PROFESSIONAL HEADING: Creates a navy-blue title section.
+JLabel heading = new JLabel(
+    "VEHICLE MANAGEMENT", SwingConstants.CENTER
+);
 
-        add(heading, BorderLayout.NORTH);
+heading.setFont(new Font("Arial", Font.BOLD, 24));
+heading.setForeground(Color.WHITE);
+heading.setBackground(new Color(25, 45, 75));
+heading.setOpaque(true);
 
+heading.setBorder(
+    BorderFactory.createEmptyBorder(20, 10, 20, 10)
+);
+
+add(heading, BorderLayout.NORTH);
         // Main panel.
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
 
@@ -181,6 +187,18 @@ public class VehicleManagement extends JFrame {
                 );
                 return;
             }
+            // VALIDATION: Prevents duplicate vehicle registration numbers.
+for (Vehicle existingVehicle : manager.getAllVehicles()) {
+
+    if (existingVehicle.getRegistrationNumber()
+            .equalsIgnoreCase(registration)) {
+
+        JOptionPane.showMessageDialog(
+            this, "Registration number already exists."
+        );
+        return;
+    }
+}
 
             double rate = Double.parseDouble(rateText);
 
@@ -236,7 +254,22 @@ public class VehicleManagement extends JFrame {
                 );
                 return;
             }
+// VALIDATION: Prevents duplicate registration numbers during updates.
+String newRegistration = registrationField.getText().trim();
 
+for (Vehicle existingVehicle : manager.getAllVehicles()) {
+
+    // Excludes the vehicle currently being updated.
+    if (!existingVehicle.getVehicleId().equalsIgnoreCase(id)
+            && existingVehicle.getRegistrationNumber()
+                    .equalsIgnoreCase(newRegistration)) {
+
+        JOptionPane.showMessageDialog(
+            this, "Registration number already exists."
+        );
+        return;
+    }
+}
             if (brandField.getText().trim().isEmpty()
                     || modelField.getText().trim().isEmpty()
                     || registrationField.getText().trim().isEmpty()
