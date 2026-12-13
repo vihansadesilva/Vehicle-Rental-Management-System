@@ -56,9 +56,10 @@ public class Dashboard extends JFrame {
         JButton dashboardButton = createMenuButton("Dashboard");
         JButton vehiclesButton = createMenuButton("Vehicle Management");
         JButton customersButton = createMenuButton("Customer Management");
-        JButton rentalsButton = createMenuButton("Rental Management");
-        JButton logoutButton = createMenuButton("Logout");
-
+JButton rentalsButton = createMenuButton("Rental Management");
+JButton recordsButton = createMenuButton("Rental Records");
+JButton returnsButton = createMenuButton("Vehicle Returns");
+JButton logoutButton = createMenuButton("Logout");
         sidebar.add(dashboardButton);
         sidebar.add(Box.createVerticalStrut(12));
         sidebar.add(vehiclesButton);
@@ -66,7 +67,11 @@ public class Dashboard extends JFrame {
         sidebar.add(customersButton);
         sidebar.add(Box.createVerticalStrut(12));
         sidebar.add(rentalsButton);
-
+sidebar.add(Box.createVerticalStrut(12));
+sidebar.add(recordsButton);
+sidebar.add(Box.createVerticalStrut(12));
+sidebar.add(returnsButton);
+sidebar.add(Box.createVerticalGlue());
         sidebar.add(Box.createVerticalGlue());
 
         sidebar.add(logoutButton);
@@ -158,14 +163,19 @@ public class Dashboard extends JFrame {
             new VehicleManagement().setVisible(true);
         });
 
-        customersButton.addActionListener(e ->
-                JOptionPane.showMessageDialog(this,
-                        "Customer Management module."));
+        customersButton.addActionListener(e -> {
+    new CustomerManagement().setVisible(true);
+});
+    rentalsButton.addActionListener(e -> {
+    new RentVehicle().setVisible(true);
+});
 
-        rentalsButton.addActionListener(e ->
-                JOptionPane.showMessageDialog(this,
-                        "Rental Management module."));
-
+recordsButton.addActionListener(e -> {
+    new RentalRecords().setVisible(true);
+});
+returnsButton.addActionListener(e -> {
+    new ReturnVehicle().setVisible(true);
+});
         dashboardButton.addActionListener(e -> {
             refreshVehicleCounts();
         });
