@@ -116,6 +116,7 @@ public class ReturnVehicle extends javax.swing.JFrame {
         btnReturn.addActionListener(this::btnReturnActionPerformed);
 
         btnClear.setText("Clear");
+        btnClear.addActionListener(this::btnClearActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -365,6 +366,20 @@ if (rentalID.isEmpty() || actualDate.isEmpty()
     }
 }
     }//GEN-LAST:event_btnReturnActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        txtRentalID.setText("");
+txtCustomerID.setText("");
+txtCustomerName.setText("");
+txtVehicleID.setText("");
+txtVehicleName.setText("");
+txtRentalDate.setText("");
+txtExpectedReturnDate.setText("");
+txtActualReturnDate.setText("");
+txtLateDays.setText("");
+txtLateFee.setText("");
+txtTotalAmount.setText("");
+    }//GEN-LAST:event_btnClearActionPerformed
 
     /**
      * @param args the command line arguments
